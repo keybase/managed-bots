@@ -402,16 +402,23 @@ func (s *Server) handlePProf(msg chat1.MsgSummary) error {
 		s.ChatEcho(msg.ConvID, "pprof subcommand must be one of: cpu, heap, trace")
 		return nil
 	}
+	// Keybase CLI argument shapes (go/client/cmd_pprof.go):
+	//   heap:        pprof heap <path>                 (no duration accepted)
+	//   cpu, trace:  pprof <sub> -d <duration> <path>  (duration is a flag)
+	// A positional duration makes the CLI exit 2.
 	dur := 5 * time.Minute
 	if len(toks) > 2 {
 		if d, err := time.ParseDuration(toks[len(toks)-1]); err == nil {
 			dur = d
 		} else {
 			s.ChatEcho(msg.ConvID, "invalid duration %q, using default of 5m", toks[len(toks)-1])
-			toks[len(toks)-1] = dur.String()
 		}
+	}
+	if subcommand == "heap" {
+		dur = 0
+		toks = toks[:2]
 	} else {
-		toks = append(toks, dur.String())
+		toks = []string{toks[0], subcommand, "-d", dur.String()}
 	}
 	f, err := os.CreateTemp("", fmt.Sprintf("pprof-%s-*.out", subcommand))
 	if err != nil {
