@@ -1,0 +1,19 @@
+base/server.go
+  s_8979ecb62872cf::t_0f07f48b6cbeb5 405-408,416-419,421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "c8ffda09dd4c4bb1e5f520c71e2f8cdde982e8a0",
+  "prompts": {},
+  "sessions": {
+    "s_8979ecb62872cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19185644-3bd1-41ac-a538-0ee8ff19fec6",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "Joshua Blum <joshua.blum@zoom.us>"
+    }
+  }
+}
